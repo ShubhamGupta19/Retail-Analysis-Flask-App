@@ -54,9 +54,18 @@ python -m pip install Flask "pymongo[srv]" certifi bcrypt "numpy<2" "pandas<3" p
 
 The app imports `product` from NumPy, so this environment uses NumPy 1.x. The commands include the data dependencies beyond [requirements.txt](requirements.txt).
 
-1. In a local copy of [app.py](app.py), configure a fresh Flask session key, your MongoDB client and URI, and a SQL Server connection matching the installed ODBC driver. Keep credentials outside version control.
-2. Give the app access to the MongoDB account collection `readwords.readfilecount`. Prepare the SQL tables `HOUSEHOLDS`, `TRANSACTIONS`, and `PRODUCTS` using the fields in the household search query.
-3. Run `python app.py`, visit [localhost:5000](http://localhost:5000/), register a test account, and sign in.
+Set these variables in the same shell. Use a disposable SQL Server database and a connection string matching your installed driver. The final prompt hides your input.
+
+```bash
+export FLASK_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+export MONGO_URI="mongodb://127.0.0.1:27017"
+read -rs -p "SQL Server ODBC connection string: " SQLSERVER_CONNECTION_STRING
+export SQLSERVER_CONNECTION_STRING
+echo
+```
+
+1. Give the app access to the MongoDB account collection `readwords.readfilecount`. Prepare the SQL tables `HOUSEHOLDS`, `TRANSACTIONS`, and `PRODUCTS` using the fields in the household search query.
+2. Run `python app.py`, visit [localhost:5000](http://localhost:5000/), register a test account, and sign in.
 
 ## Import status
 
