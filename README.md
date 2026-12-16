@@ -4,6 +4,12 @@
 
 Which products did a household buy, how much did it spend, and what was in each basket? This Flask app joins retail transactions with product and household data to answer those questions in a browser.
 
+[Example](#try-the-example) · [Architecture](#data-model) · [Setup](#local-setup) · [Trade-offs](#trade-offs)
+
+## Try the example
+
+Open a seeded household and follow one displayed basket back to its transaction rows. Use the walkthrough below to inspect products and spending.
+
 ## Data model
 
 ```mermaid
@@ -72,3 +78,7 @@ echo
 The upload handler parses all three CSVs with pandas. It calls `executemany` for households only and has no explicit commit. Preload the three SQL tables independently for the search walkthrough.
 
 [Flask routes and SQL queries](app.py) · [Page templates](templates/)
+
+## Trade-offs
+
+The CSV handler only attempts to insert households. Load all three SQL tables separately before trying the search workflow.
