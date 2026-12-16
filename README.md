@@ -6,10 +6,6 @@ Which products did a household buy, how much did it spend, and what was in each 
 
 [Example](#try-the-example) · [Architecture](#data-model) · [Setup](#local-setup) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![MongoDB to Flask to SQL Server to Flask templates](docs/tech-stack-flow.svg)
-
 ## Try the example
 
 Open a seeded household and follow one displayed basket back to its transaction rows. Use the walkthrough below to inspect products and spending.
@@ -40,6 +36,14 @@ erDiagram
 ```
 
 The diagram shows selected fields and logical relationships. Each matching transaction carries its basket, product category, spend, units, and household attributes. A missing household or product match excludes that transaction from the result.
+
+## Tech stack flow
+
+![MongoDB to Flask to SQL Server to Flask templates](docs/tech-stack-flow.svg)
+
+## Validation
+
+Preload the household, product, and transaction tables before the demo. Verify one basket against its source transactions by household and product keys.
 
 ## Walkthrough
 
